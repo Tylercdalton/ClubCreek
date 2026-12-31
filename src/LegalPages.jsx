@@ -289,7 +289,7 @@ export function ContactPage() {
             <InquiryForm idPrefix="contact" heading="Send a message" />
           </div>
         </section>
-        <Reserve />
+        <Reserve showForm={false} />
       </main>
       <SiteEnd page="contact" />
     </>

@@ -28,7 +28,12 @@ let ga4Loaded = false;
 let pixelLoaded = false;
 
 function loadGa4(id) {
-  if (ga4Loaded || typeof document === 'undefined') return;
+  if (typeof document === 'undefined') return;
+  window[`ga-disable-${id}`] = false;
+  if (ga4Loaded) {
+    window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    return;
+  }
   ga4Loaded = true;
   const script = document.createElement('script');
   script.async = true;
@@ -39,11 +44,16 @@ function loadGa4(id) {
     window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date());
+  window.gtag('consent', 'default', { analytics_storage: 'granted' });
   window.gtag('config', id);
 }
 
 function loadMetaPixel(id) {
-  if (pixelLoaded || typeof window === 'undefined') return;
+  if (typeof window === 'undefined') return;
+  if (pixelLoaded) {
+    window.fbq?.('consent', 'grant');
+    return;
+  }
   pixelLoaded = true;
   if (!window.fbq) {
     const n = (window.fbq = function fbq() {
@@ -60,13 +70,35 @@ function loadMetaPixel(id) {
     const first = document.getElementsByTagName('script')[0];
     first.parentNode.insertBefore(script, first);
   }
+  window.fbq('consent', 'grant');
   window.fbq('init', id);
   window.fbq('track', 'PageView');
 }
 
+function disableTrackers() {
+  const ga4 = ga4MeasurementId();
+  if (ga4) window[`ga-disable-${ga4}`] = true;
+  if (window.gtag) {
+    window.gtag('consent', 'update', { analytics_storage: 'denied' });
+  }
+  if (window.fbq) {
+    window.fbq('consent', 'revoke');
+  }
+}
+
+function consentFromEvent(event) {
+  if (event && Object.prototype.hasOwnProperty.call(event, 'detail')) {
+    return event.detail;
+  }
+  return readConsent();
+}
+
 /** Load GA4 / Meta Pixel only after consent and only when real IDs are present. */
-export function applyConsentedTrackers() {
-  if (readConsent() !== 'granted') return;
+export function applyConsentedTrackers(event) {
+  if (consentFromEvent(event) !== 'granted') {
+    disableTrackers();
+    return;
+  }
   const ga4 = ga4MeasurementId();
   const pixel = metaPixelId();
   if (ga4) loadGa4(ga4);

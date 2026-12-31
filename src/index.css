@@ -28,7 +28,7 @@ body {
 }
 
 body.has-cookie-banner {
-  padding-bottom: 240px;
+  padding-bottom: var(--cookie-banner-space, 240px);
 }
 
 #root {
@@ -549,6 +549,7 @@ a {
 .cookie-banner .body {
   color: var(--cream);
   max-width: 46rem;
+  margin: 8px 0 0;
 }
 
 .cookie-banner a {
@@ -591,10 +592,6 @@ a {
 @media (max-width: 799px) {
   .cookie-banner {
     bottom: 76px;
-  }
-
-  body.has-cookie-banner {
-    padding-bottom: 360px;
   }
 }
 

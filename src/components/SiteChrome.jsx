@@ -32,6 +32,12 @@ function hashHref(page, id) {
   return page === 'home' ? `#${id}` : `/#${id}`;
 }
 
+function bookHref(page) {
+  return page === 'home' || page === 'graduation' || page === 'golf' || page === 'contact'
+    ? '#book'
+    : '/#book';
+}
+
 export function StatLine({ v, l }) {
   return (
     <div className="stat">
@@ -94,7 +100,7 @@ export function Nav({ page = 'home' }) {
           <a className="link" href={hashHref(page, 'concierge')}>
             CONCIERGE
           </a>
-          <a className="link link--book btn" href="#book">
+          <a className="link link--book btn" href={bookHref(page)}>
             BOOK NOW
           </a>
         </nav>
@@ -136,7 +142,7 @@ export function Footer({ page = 'home' }) {
               <a href={hashHref(page, 'gallery')}>Gallery</a>
             </li>
             <li>
-              <a href="#book">Book direct</a>
+              <a href={bookHref(page)}>Book direct</a>
             </li>
             <li>
               <a href={CONTACT_PATH}>Contact</a>
@@ -176,10 +182,10 @@ export function Footer({ page = 'home' }) {
   );
 }
 
-export function MobileBookBar({ label = 'Check Availability' }) {
+export function MobileBookBar({ label = 'Check Availability', page = 'home' }) {
   return (
     <div className="mobile-book-bar">
-      <a href="#book">{label}</a>
+      <a href={bookHref(page)}>{label}</a>
     </div>
   );
 }
@@ -189,7 +195,7 @@ export function SiteEnd({ page = 'home', bookLabel }) {
     <>
       <Footer page={page} />
       <CookieBanner />
-      <MobileBookBar label={bookLabel} />
+      <MobileBookBar label={bookLabel} page={page} />
     </>
   );
 }
@@ -197,6 +203,7 @@ export function SiteEnd({ page = 'home', bookLabel }) {
 export function Reserve({
   title = 'Check availability',
   lede = 'Text or email the hosts with your dates. Same house, no third-party service fees.',
+  showForm = true,
 }) {
   return (
     <section id="book" className="panel">
@@ -219,7 +226,7 @@ export function Reserve({
             {HOST_EMAIL}
           </a>
         </div>
-        <InquiryForm idPrefix="book" />
+        {showForm ? <InquiryForm idPrefix="book" /> : null}
       </div>
     </section>
   );

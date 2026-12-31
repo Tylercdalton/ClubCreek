@@ -1,27 +1,58 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { COOKIES_PATH, PRIVACY_PATH } from '../lib/legal.js';
 import { CONSENT_EVENT, clearConsent, readConsent, writeConsent } from '../lib/consent.js';
 import { trackersConfigured } from '../lib/analytics.js';
 
+function bannerSpace() {
+  const banner = document.querySelector('.cookie-banner');
+  const bar = document.querySelector('.mobile-book-bar');
+  const bannerH = banner ? banner.getBoundingClientRect().height : 0;
+  const barVisible = bar && getComputedStyle(bar).display !== 'none';
+  const barH = barVisible ? bar.getBoundingClientRect().height : 0;
+  return Math.ceil(bannerH + barH + 16);
+}
+
 export function CookieBanner() {
   const [choice, setChoice] = useState(() => readConsent());
   const trackersReady = trackersConfigured();
+  const bannerRef = useRef(null);
 
   useEffect(() => {
-    const onChange = () => setChoice(readConsent());
+    const onChange = (event) => {
+      setChoice(Object.prototype.hasOwnProperty.call(event, 'detail') ? event.detail : readConsent());
+    };
     window.addEventListener(CONSENT_EVENT, onChange);
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle('has-cookie-banner', choice === null);
-    return () => document.body.classList.remove('has-cookie-banner');
+    const open = choice === null;
+    document.body.classList.toggle('has-cookie-banner', open);
+    if (!open) {
+      document.body.style.removeProperty('--cookie-banner-space');
+      return undefined;
+    }
+
+    const update = () => {
+      document.body.style.setProperty('--cookie-banner-space', `${bannerSpace()}px`);
+    };
+    update();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null;
+    if (observer && bannerRef.current) observer.observe(bannerRef.current);
+    window.addEventListener('resize', update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+      document.body.classList.remove('has-cookie-banner');
+      document.body.style.removeProperty('--cookie-banner-space');
+    };
   }, [choice]);
 
   if (choice !== null) return null;
 
   return (
     <div
+      ref={bannerRef}
       className="cookie-banner"
       role="dialog"
       aria-labelledby="cookie-banner-title"
