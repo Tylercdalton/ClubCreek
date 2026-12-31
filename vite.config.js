@@ -11,7 +11,17 @@ const ROOT = dirname(fileURLToPath(import.meta.url))
  * Not hydrangea-house.pages.dev (unrelated Kentucky studio).
  */
 const DEFAULT_SITE_URL = 'https://hydrangea-house-d7s.pages.dev'
-const LANDING_DIRS = ['/auburn-graduation-house', '/auburn-golf-getaway']
+const LANDING_DIRS = [
+  '/auburn-graduation-house',
+  '/auburn-golf-getaway',
+  '/privacy',
+  '/terms',
+  '/policies',
+  '/contact',
+  '/accessibility',
+  '/cookies',
+  '/credits',
+]
 
 function resolveSiteUrl(mode) {
   const env = loadEnv(mode, ROOT, '')
@@ -88,6 +98,13 @@ export default defineConfig(({ mode }) => {
           main: resolve(ROOT, 'index.html'),
           graduation: resolve(ROOT, 'auburn-graduation-house/index.html'),
           golf: resolve(ROOT, 'auburn-golf-getaway/index.html'),
+          privacy: resolve(ROOT, 'privacy/index.html'),
+          terms: resolve(ROOT, 'terms/index.html'),
+          policies: resolve(ROOT, 'policies/index.html'),
+          contact: resolve(ROOT, 'contact/index.html'),
+          accessibility: resolve(ROOT, 'accessibility/index.html'),
+          cookies: resolve(ROOT, 'cookies/index.html'),
+          credits: resolve(ROOT, 'credits/index.html'),
         },
       },
     },

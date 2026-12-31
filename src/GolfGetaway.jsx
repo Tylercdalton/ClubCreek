@@ -1,4 +1,4 @@
-import { Footer, MobileBookBar, Nav, Reserve, StatLine } from './components/SiteChrome.jsx';
+import { Nav, Reserve, SiteEnd, SkipLink, StatLine } from './components/SiteChrome.jsx';
 import { GRADUATION_PATH } from './lib/routes.js';
 import { HERO_IMAGE_PATH, HOUSE_AKA, SITE_NAME } from './lib/site.js';
 
@@ -247,21 +247,23 @@ function Related() {
 export default function GolfGetaway() {
   return (
     <>
+      <SkipLink />
       <Nav page="golf" />
-      <Crumbs />
-      <Hero />
-      <Why />
-      <Who />
-      <Amenities />
-      <Neighborhood />
-      <Faq />
-      <Reserve
-        title="Reserve your golf weekend"
-        lede="Text or email the hosts with your dates. Same Club Creek house, booked direct — no third-party service fees."
-      />
-      <Related />
-      <Footer page="golf" />
-      <MobileBookBar label="Book Golf Weekend" />
+      <main id="main">
+        <Crumbs />
+        <Hero />
+        <Why />
+        <Who />
+        <Amenities />
+        <Neighborhood />
+        <Faq />
+        <Reserve
+          title="Reserve your golf weekend"
+          lede="Text or email the hosts with your dates. Same Club Creek house, booked direct — no third-party service fees."
+        />
+        <Related />
+      </main>
+      <SiteEnd page="golf" bookLabel="Book Golf Weekend" />
     </>
   );
 }

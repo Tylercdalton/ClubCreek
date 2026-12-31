@@ -1,4 +1,4 @@
-import { Footer, MobileBookBar, Nav, Reserve, StatLine } from './components/SiteChrome.jsx';
+import { Nav, Reserve, SiteEnd, SkipLink, StatLine } from './components/SiteChrome.jsx';
 import { GOLF_PATH } from './lib/routes.js';
 import { HERO_IMAGE_PATH, HOUSE_AKA, SITE_NAME } from './lib/site.js';
 
@@ -13,7 +13,7 @@ const GRAD_FAQS = [
   },
   {
     q: 'Is this Auburn graduation house available for both spring commencement and December graduation?',
-    a: 'Yes. Spring commencement at Auburn University typically spans several days in early May. Fall graduation is typically a Saturday in mid-December (December 12, 2026). The same five-bedroom Club Creek home works for either weekend.',
+    a: 'Yes. Spring commencement at Auburn University typically spans several days in early May. Fall graduation is typically a Saturday in mid-December. Confirm the current year’s ceremony date with Auburn University. The same five-bedroom Club Creek home works for either weekend.',
   },
   {
     q: 'Who is the house for during graduation weekend?',
@@ -144,8 +144,8 @@ function Seasons() {
             <p className="eyebrow">Fall / December</p>
             <h3>Mid-December graduation</h3>
             <p className="body">
-              Fall graduation is typically a Saturday in mid-December. Auburn University
-              lists Saturday, December 12, 2026. The weekend is shorter and cooler — a good
+              Fall graduation is typically a Saturday in mid-December. Confirm the current
+              year’s ceremony date with Auburn University. The weekend is shorter and cooler — a good
               fit for the covered porch and fireplace — and the same five-bedroom layout keeps
               the whole family in Auburn instead of splitting hotel rooms.
             </p>
@@ -291,22 +291,24 @@ function Related() {
 export default function Graduation() {
   return (
     <>
+      <SkipLink />
       <Nav page="graduation" />
-      <Crumbs />
-      <Hero />
-      <Why />
-      <Seasons />
-      <Who />
-      <Amenities />
-      <Neighborhood />
-      <Faq />
-      <Reserve
-        title="Reserve your graduation weekend"
-        lede="Text or email the hosts with your spring commencement or December graduation dates. Same Club Creek house, booked direct — no third-party service fees."
-      />
-      <Related />
-      <Footer page="graduation" />
-      <MobileBookBar label="Book Graduation Weekend" />
+      <main id="main">
+        <Crumbs />
+        <Hero />
+        <Why />
+        <Seasons />
+        <Who />
+        <Amenities />
+        <Neighborhood />
+        <Faq />
+        <Reserve
+          title="Reserve your graduation weekend"
+          lede="Text or email the hosts with your spring commencement or December graduation dates. Same Club Creek house, booked direct — no third-party service fees."
+        />
+        <Related />
+      </main>
+      <SiteEnd page="graduation" bookLabel="Book Graduation Weekend" />
     </>
   );
 }
