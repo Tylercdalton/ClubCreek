@@ -1,4 +1,4 @@
-import { Footer, MobileBookBar, Nav, Reserve, StatLine } from './components/SiteChrome.jsx';
+import { Nav, Reserve, SiteEnd, SkipLink, StatLine } from './components/SiteChrome.jsx';
 import { GOLF_PATH, GRADUATION_PATH } from './lib/routes.js';
 import { HERO_IMAGE_PATH, HOUSE_AKA, SITE_NAME } from './lib/site.js';
 
@@ -198,18 +198,20 @@ function Concierge() {
 export default function App() {
   return (
     <>
+      <SkipLink />
       <Nav page="home" />
-      <Hero />
-      <Stay />
-      <Gallery />
-      <Amenities />
-      <Auburn />
-      <Review />
-      <Faq />
-      <Concierge />
-      <Reserve />
-      <Footer page="home" />
-      <MobileBookBar />
+      <main id="main">
+        <Hero />
+        <Stay />
+        <Gallery />
+        <Amenities />
+        <Auburn />
+        <Review />
+        <Faq />
+        <Concierge />
+        <Reserve />
+      </main>
+      <SiteEnd page="home" />
     </>
   );
 }

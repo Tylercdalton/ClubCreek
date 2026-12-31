@@ -27,12 +27,41 @@ body {
   letter-spacing: 0.005em;
 }
 
+body.has-cookie-banner {
+  padding-bottom: 240px;
+}
+
 #root {
   min-height: 100svh;
 }
 
 a {
   color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.site-footer :focus-visible,
+.cookie-banner :focus-visible {
+  outline-color: var(--cream);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 10px 14px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
 }
 
 .wrap {
@@ -86,8 +115,7 @@ a {
 }
 
 .site-footer .aka {
-  color: inherit;
-  opacity: 0.7;
+  color: var(--cream);
 }
 
 .nickname {
@@ -337,6 +365,17 @@ a {
   padding: 64px 0 120px;
 }
 
+.site-footer .body,
+.site-footer .lede,
+.site-footer .eyebrow,
+.site-footer .fine {
+  color: var(--cream);
+}
+
+.site-footer .eyebrow {
+  opacity: 1;
+}
+
 .footer-grid {
   display: grid;
   gap: 40px;
@@ -361,7 +400,210 @@ a {
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  opacity: 0.8;
+}
+
+.fine-print {
+  font-size: 14px;
+  color: var(--ink-soft);
+  max-width: 36rem;
+}
+
+.legal-hero {
+  padding-bottom: 24px;
+}
+
+.legal-lede {
+  margin-top: 20px;
+}
+
+.legal-prose h2 {
+  margin-top: 36px;
+}
+
+.legal-prose h2:first-child {
+  margin-top: 0;
+}
+
+.inquiry-form {
+  margin-top: 32px;
+  padding-top: 8px;
+}
+
+.inquiry-heading {
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  padding: 12px 14px;
+}
+
+.panel-light .field input,
+.panel-light .field textarea {
+  background: var(--cream);
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.check-row input {
+  margin-top: 4px;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.form-error {
+  color: #8a1f1f;
+  margin-top: 16px;
+}
+
+.form-status {
+  color: var(--ink);
+  margin-top: 16px;
+}
+
+.inquiry-form .btn {
+  margin-top: 20px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.inquiry-form .btn-solid {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.contact-dl {
+  display: grid;
+  gap: 24px;
+  margin: 0 0 28px;
+}
+
+.contact-value {
+  font-size: 1.6rem;
+  margin: 8px 0 0;
+}
+
+.footer-legal {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(246, 242, 234, 0.28);
+}
+
+.footer-legal-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-legal-list a,
+.footer-cookie-btn {
+  color: var(--cream);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-banner {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  background: var(--ink);
+  color: var(--cream);
+  border-top: 1px solid rgba(246, 242, 234, 0.28);
+  padding: 20px 0 calc(20px + env(safe-area-inset-bottom));
+}
+
+.cookie-banner .body {
+  color: var(--cream);
+  max-width: 46rem;
+}
+
+.cookie-banner a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-banner-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.cookie-banner-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cookie-banner .btn {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--cream);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cookie-banner .btn-solid {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+}
+
+@media (max-width: 799px) {
+  .cookie-banner {
+    bottom: 76px;
+  }
+
+  body.has-cookie-banner {
+    padding-bottom: 360px;
+  }
+}
+
+@media (min-width: 800px) {
+  .cookie-banner-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .mobile-book-bar {

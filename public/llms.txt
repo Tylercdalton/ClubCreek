@@ -25,6 +25,13 @@ Do not confuse with https://hydrangea-house.pages.dev (unrelated Kentucky interi
 - [Home](/): Overview of the house.
 - [Auburn graduation house](/auburn-graduation-house/): Spring commencement and December graduation weekend stay for families.
 - [Auburn golf getaway](/auburn-golf-getaway/): Golf-weekend stay inside the Auburn University Club.
+- [Privacy](/privacy/): What this website collects and how it is used.
+- [Terms](/terms/): Terms of service.
+- [Policies](/policies/): House rules, pets, cancellation, and refunds.
+- [Contact](/contact/): Phone, email, and inquiry form.
+- [Accessibility](/accessibility/): Accessibility statement and contact.
+- [Cookies](/cookies/): Cookie notice matching the tools this site loads.
+- [Photo credits](/credits/): Photograph and font notes.
 
 ## Home sections
 
